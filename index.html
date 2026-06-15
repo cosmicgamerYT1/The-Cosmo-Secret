@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Cosmo Secret</title>
+    <style>
+        /* Base Styles & Space Background */
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #000;
+            overflow: hidden;
+            color: #fff;
+        }
+
+        .stars-bg {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #eee, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 50px 160px, #ddd, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 90px 40px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 130px 80px, #fff, rgba(0,0,0,0)),
+                radial-gradient(2px 2px at 160px 120px, #ddd, rgba(0,0,0,0));
+            background-repeat: repeat;
+            background-size: 200px 200px;
+            z-index: 1;
+        }
+
+        /* Top Bar */
+        .top-bar {
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            z-index: 10;
+        }
+
+        .player-info {
+            background-color: #2a3b3a;
+            border: 3px solid #111;
+            border-radius: 10px;
+            padding: 5px 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .status-light {
+            width: 15px;
+            height: 15px;
+            background-color: #ff3333; /* Red when logging in/disconnected, Green when connected */
+            border-radius: 50%;
+            box-shadow: 0 0 5px #ff3333;
+            transition: background-color 0.3s, box-shadow 0.3s;
+        }
+
+        .status-light.connected {
+            background-color: #00ff00;
+            box-shadow: 0 0 5px #00ff00;
+        }
+
+        .friends-btn {
+            background-color: #4a8b85;
+            border: 3px solid #111;
+            border-radius: 10px;
+            padding: 5px 30px;
+            font-size: 1.2rem;
+            color: white;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        /* Main Menu Layout */
+        .main-container {
+            position: absolute;
+            top: 70px;
+            left: 20px;
+            bottom: 20px;
+            display: flex;
+            gap: 20px;
+            z-index: 10;
+        }
+
+        /* Left Side Menu */
+        .left-menu {
+            display: flex;
+            flex-direction: column;
+            width: 350px;
+        }
+
+        .game-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 0 0 10px 0;
+            text-align: center;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 0 #000;
+        }
+
+        .menu-buttons {
+            background-color: #2a3b3a;
+            border: 4px solid #111;
+            border-radius: 15px;
+            padding: 15px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            flex-grow: 1;
+        }
+
+        .menu-btn {
+            background-color: #4df0cd;
+            border: 3px solid #111;
+            border-radius: 8px;
+            padding: 15px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            text-align: right;
+            cursor: pointer;
+            text-transform: uppercase;
+            color: #111;
+            transition: transform 0.1s, filter 0.1s;
+        }
+
+        .menu-btn:hover {
+            filter: brightness(1.1);
+            transform: scale(1.02);
+        }
+
+        .menu-btn.dark {
+            background-color: #4a8b85;
+            color: #fff;
+            text-align: center;
+        }
+
+        .bottom-buttons {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .bottom-buttons .menu-btn {
+            flex: 1;
+            padding: 10px;
+            font-size: 1.2rem;
+            text-align: center;
+            background-color: #555;
+            color: white;
+        }
+
+        /* Right Side Screen Area */
+        .right-screen {
+            flex-grow: 1;
+            background-color: #000;
+            border: 6px solid #888;
+            border-radius: 20px;
+            position: relative;
+            min-width: 600px;
+            overflow: hidden;
+        }
+
+        /* Registration Overlay Modal */
+        #registration-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 100;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+
+        .registration-box {
+            background-color: #2a3b3a;
+            border: 4px solid #111;
+            border-radius: 15px;
+            padding: 30px;
+            width: 400px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .registration-box h2 {
+            margin: 0 0 10px 0;
+            text-align: center;
+            text-transform: uppercase;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .input-group input, .input-group select {
+            padding: 10px;
+            background-color: #1a2524;
+            border: 2px solid #111;
+            border-radius: 5px;
+            color: white;
+            font-size: 1rem;
+        }
+
+        .submit-btn {
+            background-color: #4df0cd;
+            color: #111;
+            border: 3px solid #111;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            text-transform: uppercase;
+        }
+
+        .submit-btn:hover {
+            filter: brightness(1.1);
+        }
+
+        /* Loading / Processing State */
+        .submit-btn:disabled {
+            background-color: #444;
+            color: #888;
+            cursor: not-allowed;
+        }
+
+        /* Utility Class to hide elements */
+        .hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="stars-bg"></div>
+
+    <div class="top-bar">
+        <div class="player-info">
+            <div id="status-indicator" class="status-light"></div>
+            <span id="display-username">LOADING...</span>
+        </div>
+        <button class="friends-btn">Friends</button>
+    </div>
+
+    <div class="main-container">
+        
+        <div class="left-menu">
+            <h1 class="game-title">THE COSMO SECRET</h1>
+            
+            <div class="menu-buttons">
+                <button class="menu-btn" onclick="alert('Play feature coming soon!')">Play</button>
+                <button class="menu-btn" onclick="alert('Inventory coming soon!')">Inventory</button>
+                <button class="menu-btn" onclick="alert('Shop coming soon!')">Shop</button>
+                <hr style="border-color: #111; width: 100%; margin: 5px 0;">
+                <button class="menu-btn dark" onclick="alert('News coming soon!')">News</button>
+                <button class="menu-btn dark" onclick="alert('Account settings coming soon!')">My Account</button>
+                <button class="menu-btn dark" onclick="alert('Settings coming soon!')">Settings</button>
+                
+                <div class="bottom-buttons">
+                    <button class="menu-btn">Credits</button>
+                    <button class="menu-btn" id="logout-btn">Log Out</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="right-screen">
+            <div class="stars-bg"></div>
+        </div>
+
+    </div>
+
+    <div id="registration-overlay">
+        <div class="registration-box">
+            <h2>Welcome Explorer</h2>
+            <form id="registration-form">
+                
+                <div class="input-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="Enter your name">
+                </div>
+
+                <div class="input-group">
+                    <label for="username">Username/Display Name</label>
+                    <input type="text" id="username" required placeholder="Create a username">
+                </div>
+
+                <div class="input-group">
+                    <label for="password">Password (Min 6 characters)</label>
+                    <input type="password" id="password" required placeholder="Create a password">
+                </div>
+
+                <div class="input-group">
+                    <label for="gender">Gender</label>
+                    <select id="gender" required>
+                        <option value="" disabled selected>Select gender</option>
+                        <option value="male">Male</option>
+                        <option value="female">Female</option>
+                        <option value="non-binary">Non-binary</option>
+                        <option value="other">Prefer not to say</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label for="dob">Date of Birth</label>
+                    <input type="date" id="dob" required>
+                </div>
+
+                <button type="submit" id="submit-button" class="submit-btn">Enter Game</button>
+            </form>
+        </div>
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getAuth, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getDatabase, ref, set, get, child } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // Your provided Firebase configuration
+        const firebaseConfig = {
+            apiKey: "AIzaSyBOx5aomPg0o28jtES0lkC6kGFktOwhulE",
+            authDomain: "the-cosmo-secret.firebaseapp.com",
+            databaseURL: "https://the-cosmo-secret-default-rtdb.europe-west1.firebasedatabase.app",
+            projectId: "the-cosmo-secret",
+            storageBucket: "the-cosmo-secret.firebasestorage.app",
+            messagingSenderId: "346798230494",
+            appId: "1:346798230494:web:00a5d171df45066fdd6b4f",
+            measurementId: "G-41SWFH5EET"
+        };
+
+        // Initialize Firebase services
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const database = getDatabase(app);
+
+        const overlay = document.getElementById('registration-overlay');
+        const displayUsername = document.getElementById('display-username');
+        const statusIndicator = document.getElementById('status-indicator');
+        const submitButton = document.getElementById('submit-button');
+
+        // 1. MONITOR AUTH STATE (Checks if user is already signed in when page loads)
+        onAuthStateChanged(auth, (user) => {
+            if (user) {
+                // User is signed in! Let's pull their Username from the Realtime Database
+                const dbRef = ref(database);
+                get(child(dbRef, `users/${user.uid}`)).then((snapshot) => {
+                    if (snapshot.exists()) {
+                        const data = snapshot.val();
+                        displayUsername.innerText = data.username.toUpperCase();
+                    } else {
+                        displayUsername.innerText = "EXPLORER";
+                    }
+                    
+                    // Update connection light status to green
+                    statusIndicator.classList.add('connected');
+                    // Hide the form with smooth transition
+                    overlay.classList.add('hidden');
+                }).catch((error) => {
+                    console.error("Error fetching user database profile:", error);
+                });
+            } else {
+                // User is not signed in. Show the login/registration panel.
+                displayUsername.innerText = "XXXXXXXXXX";
+                statusIndicator.classList.remove('connected');
+                overlay.classList.remove('hidden');
+                overlay.style.display = 'flex';
+            }
+        });
+
+        // 2. HANDLE NEW USER SIGN UP / REGISTRATION
+        document.getElementById('registration-form').addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            submitButton.disabled = true;
+            submitButton.innerText = "CREATING ACCOUNT...";
+
+            const fullName = document.getElementById('name').value;
+            const usernameInput = document.getElementById('username').value;
+            const passwordInput = document.getElementById('password').value;
+            const genderInput = document.getElementById('gender').value;
+            const dobInput = document.getElementById('dob').value;
+
+            // Firebase Auth requires an email format. We will dynamically generate a clean internal email identifier using their username.
+            const syntheticEmail = `${usernameInput.replace(/\s+/g, '').toLowerCase()}@cosmosecret.local`;
+
+            // Create account inside Firebase Authentication
+            createUserWithEmailAndPassword(auth, syntheticEmail, passwordInput)
+                .then((userCredential) => {
+                    const user = userCredential.user;
+
+                    // Write supplementary information details directly into Realtime Database linked to their unique User ID (UID)
+                    return set(ref(database, 'users/' + user.uid), {
+                        fullName: fullName,
+                        username: usernameInput,
+                        gender: genderInput,
+                        dob: dobInput,
+                        createdDate: new Date().toISOString()
+                    });
+                })
+                .then(() => {
+                    // Registration complete. The auth listener above triggers the view transition automatically.
+                    submitButton.disabled = false;
+                    submitButton.innerText = "Enter Game";
+                })
+                .catch((error) => {
+                    submitButton.disabled = false;
+                    submitButton.innerText = "Enter Game";
+                    alert("Registration failed: " + error.message);
+                });
+        });
+
+        // 3. LOG OUT HANDLER (For testing purposes so you can force the screen to reappear)
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            signOut(auth).then(() => {
+                alert("Logged out successfully!");
+            }).catch((error) => {
+                console.error("Sign out error:", error);
+            });
+        });
+    </script>
+</body>
+</html>

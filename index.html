@@ -34,7 +34,7 @@
             z-index: 1;
         }
 
-        /* Top Bar */
+        /* Global Shared Top Bar */
         .top-bar {
             position: absolute;
             top: 10px;
@@ -42,7 +42,7 @@
             right: 20px;
             display: flex;
             justify-content: space-between;
-            z-index: 10;
+            z-index: 50;
         }
 
         .player-info {
@@ -82,8 +82,8 @@
             text-transform: uppercase;
         }
 
-        /* Main Menu Layout */
-        .main-container {
+        /* structural layout wraps */
+        .view-wrapper {
             position: absolute;
             top: 70px;
             left: 20px;
@@ -92,6 +92,7 @@
             display: flex;
             gap: 20px;
             z-index: 10;
+            transition: opacity 0.3s ease, transform 0.3s ease;
         }
 
         /* Left Side Menu */
@@ -162,7 +163,7 @@
             color: white;
         }
 
-        /* Right Side Screen Area */
+        /* Right Side Screen Space Window Area */
         .right-screen {
             flex-grow: 1;
             background-color: #0b0f0f;
@@ -175,7 +176,7 @@
             align-items: center;
         }
 
-        /* Dynamic Play Menu Inside Space Area */
+        /* Dynamic Nested Play Screen Layouts */
         .play-menu-container {
             position: absolute;
             width: 90%;
@@ -183,7 +184,7 @@
             display: flex;
             flex-direction: column;
             z-index: 5;
-            transition: opacity 0.3s ease, transform 0.3s ease;
+            transition: opacity 0.2s ease, transform 0.2s ease;
         }
 
         .play-header {
@@ -193,6 +194,7 @@
             margin-bottom: 20px;
             text-shadow: 2px 2px 0px #000;
             letter-spacing: 2px;
+            text-transform: uppercase;
         }
 
         .play-cards-row {
@@ -221,13 +223,11 @@
 
         .card-art {
             flex-grow: 1;
-            background-size: cover;
-            background-position: center;
             background-color: #243331;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 3rem;
+            font-size: 3.5rem;
         }
 
         .card-label {
@@ -261,6 +261,182 @@
 
         .sub-mode-btn:hover {
             background-color: #466360;
+        }
+
+        /* --- Nested Sub Menu Interface (Image 1: Online Mode Choices) --- */
+        .nested-action-layout {
+            display: flex;
+            gap: 20px;
+            flex-grow: 1;
+        }
+
+        .nested-col-left {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            flex: 1;
+        }
+
+        .nested-col-right {
+            display: flex;
+            flex: 1;
+        }
+
+        .action-card {
+            background-color: #1a2725;
+            border: 3px solid #111;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            cursor: pointer;
+            overflow: hidden;
+            transition: filter 0.1s;
+        }
+
+        .action-card:hover {
+            filter: brightness(1.1);
+        }
+
+        .action-card .label-bar {
+            background-color: #314744;
+            padding: 12px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            text-align: center;
+            text-transform: uppercase;
+            border-top: 3px solid #111;
+        }
+
+        .action-card .label-bar.highlight {
+            background-color: #4df0cd;
+            color: #111;
+        }
+
+        .back-nav-btn {
+            align-self: flex-start;
+            background-color: #4a8b85;
+            border: 3px solid #111;
+            border-radius: 8px;
+            padding: 8px 25px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-transform: uppercase;
+        }
+
+        /* --- Full Screen Local Host Menu Layout Screen (Image 2) --- */
+        #full-local-view {
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            padding-top: 40px;
+        }
+
+        .host-header-block {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            width: 60%;
+        }
+
+        .host-avatar {
+            width: 80px;
+            height: 80px;
+            background-color: #4a8b85;
+            border: 4px solid #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+
+        .host-title-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .host-main-title {
+            font-size: 3.5rem;
+            font-weight: bold;
+            letter-spacing: 3px;
+            line-height: 1;
+            margin: 0;
+        }
+
+        .host-options-row {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            align-items: center;
+        }
+
+        .host-action-lbl {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #ccc;
+        }
+
+        .pill-btn {
+            background-color: #000;
+            border: 2px solid #fff;
+            border-radius: 20px;
+            padding: 6px 25px;
+            color: #fff;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .pill-btn.active {
+            background-color: #fff;
+            color: #000;
+        }
+
+        .lobby-display-box {
+            width: 60%;
+            height: 300px;
+            border: 3px solid #fff;
+            border-radius: 15px;
+            background-color: rgba(0, 0, 0, 0.6);
+            position: relative;
+            margin-bottom: 30px;
+        }
+
+        .lobby-title-tag {
+            position: absolute;
+            top: -15px;
+            left: 25px;
+            background-color: #000;
+            padding: 0 10px;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .corner-back-btn {
+            position: fixed;
+            bottom: 30px;
+            left: 30px;
+            background-color: #111;
+            border: 3px solid #fff;
+            border-radius: 12px;
+            color: white;
+            padding: 12px 35px;
+            font-size: 1.4rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.1s;
+        }
+
+        .corner-back-btn:hover {
+            background-color: #222;
         }
 
         /* Registration Overlay Modal */
@@ -339,12 +515,16 @@
             cursor: not-allowed;
         }
 
-        /* Utility Hidden State */
+        /* Visibility control styles */
         .hidden {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
             transform: scale(0.95);
+        }
+
+        .display-none {
+            display: none !important;
         }
     </style>
 </head>
@@ -360,22 +540,22 @@
         <button class="friends-btn">Friends</button>
     </div>
 
-    <div class="main-container">
+    <div id="main-game-view" class="view-wrapper">
         
         <div class="left-menu">
             <h1 class="game-title">THE COSMO SECRET</h1>
             
             <div class="menu-buttons">
                 <button class="menu-btn" id="main-play-btn">Play</button>
-                <button class="menu-btn" onclick="hideAllSubMenus(); alert('Inventory coming soon!')">Inventory</button>
-                <button class="menu-btn" onclick="hideAllSubMenus(); alert('Shop coming soon!')">Shop</button>
+                <button class="menu-btn" onclick="resetEmbeddedMenus(); alert('Inventory coming soon!')">Inventory</button>
+                <button class="menu-btn" onclick="resetEmbeddedMenus(); alert('Shop coming soon!')">Shop</button>
                 <hr style="border-color: #111; width: 100%; margin: 5px 0;">
-                <button class="menu-btn dark" onclick="hideAllSubMenus(); alert('News coming soon!')">News</button>
-                <button class="menu-btn dark" onclick="hideAllSubMenus(); alert('Account settings coming soon!')">My Account</button>
-                <button class="menu-btn dark" onclick="hideAllSubMenus(); alert('Settings coming soon!')">Settings</button>
+                <button class="menu-btn dark" onclick="resetEmbeddedMenus(); alert('News coming soon!')">News</button>
+                <button class="menu-btn dark" onclick="resetEmbeddedMenus(); alert('Account settings coming soon!')">My Account</button>
+                <button class="menu-btn dark" onclick="resetEmbeddedMenus(); alert('Settings coming soon!')">Settings</button>
                 
                 <div class="bottom-buttons">
-                    <button class="menu-btn" onclick="hideAllSubMenus(); alert('Credits coming soon!')">Credits</button>
+                    <button class="menu-btn" onclick="resetEmbeddedMenus(); alert('Credits coming soon!')">Credits</button>
                     <button class="menu-btn" id="quit-btn">Quit</button>
                 </div>
             </div>
@@ -385,14 +565,14 @@
             <div class="stars-bg"></div>
             
             <div id="embedded-play-menu" class="play-menu-container hidden">
-                <div class="play-header">PLAY</div>
+                <div class="play-header">Play</div>
                 
                 <div class="play-cards-row">
-                    <div class="mode-card" onclick="alert('Starting Local Matchmaking...')">
+                    <div class="mode-card" id="card-local-trigger">
                         <div class="card-art">🏠</div>
                         <div class="card-label">Local</div>
                     </div>
-                    <div class="mode-card" onclick="alert('Connecting to Online Lobby...')">
+                    <div class="mode-card" id="card-online-trigger">
                         <div class="card-art">🚀</div>
                         <div class="card-label">Online</div>
                     </div>
@@ -403,8 +583,52 @@
                     <button class="sub-mode-btn" onclick="alert('Freeplay Practice Loading...')">Practice</button>
                 </div>
             </div>
+
+            <div id="embedded-online-menu" class="play-menu-container hidden">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                    <button class="back-nav-btn" id="online-back-btn">◀ Back</button>
+                    <div class="play-header" style="margin-bottom:0;">Online</div>
+                </div>
+
+                <div class="nested-action-layout">
+                    <div class="nested-col-left">
+                        <div class="action-card" style="flex:1;" onclick="alert('Host initialization process...')">
+                            <div class="label-bar">Create Game</div>
+                        </div>
+                        <div class="action-card" style="flex:1;" onclick="alert('Opening secure server terminal input field...')">
+                            <div class="label-bar">Enter Code</div>
+                        </div>
+                    </div>
+                    <div class="nested-col-right">
+                        <div class="action-card" style="flex:1; width:100%;" onclick="alert('Searching global master directories...')">
+                            <div class="label-bar highlight">Find Game</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="full-local-view" class="view-wrapper hidden display-none">
+        
+        <div class="host-header-block">
+            <div class="host-avatar">🧑‍🚀</div>
+            <div class="host-title-group">
+                <h1 class="host-main-title">HOST</h1>
+                <div class="host-options-row">
+                    <span class="host-action-lbl">Create</span>
+                    <button class="pill-btn active">Classic</button>
+                    <button class="pill-btn">Hide n Seek</button>
+                </div>
+            </div>
         </div>
 
+        <div class="lobby-display-box">
+            <div class="lobby-title-tag">Available Games</div>
+        </div>
+
+        <button class="corner-back-btn" id="local-view-back-btn">Back</button>
     </div>
 
     <div id="registration-overlay">
@@ -470,22 +694,63 @@
         const auth = getAuth(app);
         const database = getDatabase(app);
 
+        // Core View Document Containers
         const overlay = document.getElementById('registration-overlay');
         const displayUsername = document.getElementById('display-username');
         const statusIndicator = document.getElementById('status-indicator');
         const submitButton = document.getElementById('submit-button');
+        
+        const mainGameView = document.getElementById('main-game-view');
+        const fullLocalView = document.getElementById('full-local-view');
+        
         const playMenu = document.getElementById('embedded-play-menu');
+        const onlineMenu = document.getElementById('embedded-online-menu');
 
-        // Manage screen panels
-        window.hideAllSubMenus = function() {
+        // Reset and closing helper layout scripts
+        window.resetEmbeddedMenus = function() {
             playMenu.classList.add('hidden');
+            onlineMenu.classList.add('hidden');
         };
 
+        // UI Event Listeners for Complex Screen Loops
         document.getElementById('main-play-btn').addEventListener('click', () => {
+            onlineMenu.classList.add('hidden');
             playMenu.classList.toggle('hidden');
         });
 
-        // 1. MONITOR AUTH STATE
+        document.getElementById('card-online-trigger').addEventListener('click', () => {
+            playMenu.classList.add('hidden');
+            onlineMenu.classList.remove('hidden');
+        });
+
+        document.getElementById('online-back-btn').addEventListener('click', () => {
+            onlineMenu.classList.add('hidden');
+            playMenu.classList.remove('hidden');
+        });
+
+        // Triggering full viewport structural changes (Image 2 Loop)
+        document.getElementById('card-local-trigger').addEventListener('click', () => {
+            mainGameView.classList.add('hidden');
+            setTimeout(() => {
+                mainGameView.classList.add('display-none');
+                fullLocalView.classList.remove('display-none');
+                setTimeout(() => fullLocalView.classList.remove('hidden'), 50);
+            }, 300);
+        });
+
+        document.getElementById('local-view-back-btn').addEventListener('click', () => {
+            fullLocalView.classList.add('hidden');
+            setTimeout(() => {
+                fullLocalView.classList.add('display-none');
+                mainGameView.classList.remove('display-none');
+                setTimeout(() => {
+                    mainGameView.classList.remove('hidden');
+                    playMenu.classList.remove('hidden'); // Return directly back open onto play selection
+                }, 50);
+            }, 300);
+        });
+
+        // 1. MONITOR FIREBASE PERSISTENT AUTH STATE
         onAuthStateChanged(auth, (user) => {
             if (user) {
                 const dbRef = ref(database);
@@ -499,18 +764,18 @@
                     statusIndicator.classList.add('connected');
                     overlay.classList.add('hidden');
                 }).catch((error) => {
-                    console.error("Error fetching user data:", error);
+                    console.error("Error matching cloud dynamic database reference profiles:", error);
                 });
             } else {
                 displayUsername.innerText = "XXXXXXXXXX";
                 statusIndicator.classList.remove('connected');
-                hideAllSubMenus();
+                resetEmbeddedMenus();
                 overlay.classList.remove('hidden');
                 overlay.style.display = 'flex';
             }
         });
 
-        // 2. HANDLE NEW USER SIGN UP / REGISTRATION
+        // 2. HANDLE SECURE DATABASE REGISTRATION
         document.getElementById('registration-form').addEventListener('submit', function(event) {
             event.preventDefault();
             
@@ -543,14 +808,13 @@
                 .catch((error) => {
                     submitButton.disabled = false;
                     submitButton.innerText = "Enter Game";
-                    alert("Registration failed: " + error.message);
+                    alert("Registration entry system mismatch: " + error.message);
                 });
         });
 
-        // 3. QUIT BUTTON HANDLER (Attempts to close the current tab/window)
+        // 3. QUIT BROWSER PROCESS HANDLER
         document.getElementById('quit-btn').addEventListener('click', () => {
             window.close();
-            // Fallback warning alert if browser block policies stop the action
             alert("Exiting game window... If the page stays open, your browser security configuration blocks tabs from closing themselves unless they were launched by another script link!");
         });
     </script>

@@ -15,6 +15,7 @@
             background-color: #000;
             overflow: hidden;
             color: #fff;
+            user-select: none;
         }
 
         .stars-bg {
@@ -59,7 +60,7 @@
         .status-light {
             width: 15px;
             height: 15px;
-            background-color: #ff3333; /* Red when logging in/disconnected, Green when connected */
+            background-color: #ff3333;
             border-radius: 50%;
             box-shadow: 0 0 5px #ff3333;
             transition: background-color 0.3s, box-shadow 0.3s;
@@ -87,6 +88,7 @@
             top: 70px;
             left: 20px;
             bottom: 20px;
+            right: 20px;
             display: flex;
             gap: 20px;
             z-index: 10;
@@ -97,10 +99,11 @@
             display: flex;
             flex-direction: column;
             width: 350px;
+            flex-shrink: 0;
         }
 
         .game-title {
-            font-size: 3.5rem;
+            font-size: 3rem;
             font-weight: bold;
             margin: 0 0 10px 0;
             text-align: center;
@@ -109,7 +112,7 @@
         }
 
         .menu-buttons {
-            background-color: #2a3b3a;
+            background-color: #1c2625;
             border: 4px solid #111;
             border-radius: 15px;
             padding: 15px;
@@ -162,12 +165,102 @@
         /* Right Side Screen Area */
         .right-screen {
             flex-grow: 1;
-            background-color: #000;
-            border: 6px solid #888;
+            background-color: #0b0f0f;
+            border: 4px solid #888;
             border-radius: 20px;
             position: relative;
-            min-width: 600px;
             overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Dynamic Play Menu Inside Space Area */
+        .play-menu-container {
+            position: absolute;
+            width: 90%;
+            height: 90%;
+            display: flex;
+            flex-direction: column;
+            z-index: 5;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .play-header {
+            font-size: 3.5rem;
+            font-weight: bold;
+            text-align: right;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 0px #000;
+            letter-spacing: 2px;
+        }
+
+        .play-cards-row {
+            display: flex;
+            gap: 20px;
+            flex-grow: 1;
+            margin-bottom: 15px;
+        }
+
+        .mode-card {
+            flex: 1;
+            background-color: #151d1c;
+            border: 4px solid #111;
+            border-radius: 12px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        .mode-card:hover {
+            transform: scale(1.02);
+            filter: brightness(1.05);
+        }
+
+        .card-art {
+            flex-grow: 1;
+            background-size: cover;
+            background-position: center;
+            background-color: #243331;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+        }
+
+        .card-label {
+            background-color: #4df0cd;
+            color: #111;
+            font-weight: bold;
+            font-size: 1.8rem;
+            text-align: center;
+            padding: 10px 0;
+            text-transform: uppercase;
+            border-top: 4px solid #111;
+        }
+
+        .play-sub-row {
+            display: flex;
+            gap: 20px;
+        }
+
+        .sub-mode-btn {
+            flex: 1;
+            background-color: #3b5451;
+            border: 3px solid #111;
+            border-radius: 8px;
+            padding: 12px;
+            font-size: 1.3rem;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+        }
+
+        .sub-mode-btn:hover {
+            background-color: #466360;
         }
 
         /* Registration Overlay Modal */
@@ -240,18 +333,18 @@
             filter: brightness(1.1);
         }
 
-        /* Loading / Processing State */
         .submit-btn:disabled {
             background-color: #444;
             color: #888;
             cursor: not-allowed;
         }
 
-        /* Utility Class to hide elements */
+        /* Utility Hidden State */
         .hidden {
             opacity: 0;
             visibility: hidden;
             pointer-events: none;
+            transform: scale(0.95);
         }
     </style>
 </head>
@@ -273,23 +366,43 @@
             <h1 class="game-title">THE COSMO SECRET</h1>
             
             <div class="menu-buttons">
-                <button class="menu-btn" onclick="alert('Play feature coming soon!')">Play</button>
-                <button class="menu-btn" onclick="alert('Inventory coming soon!')">Inventory</button>
-                <button class="menu-btn" onclick="alert('Shop coming soon!')">Shop</button>
+                <button class="menu-btn" id="main-play-btn">Play</button>
+                <button class="menu-btn" onclick="hideAllSubMenus(); alert('Inventory coming soon!')">Inventory</button>
+                <button class="menu-btn" onclick="hideAllSubMenus(); alert('Shop coming soon!')">Shop</button>
                 <hr style="border-color: #111; width: 100%; margin: 5px 0;">
-                <button class="menu-btn dark" onclick="alert('News coming soon!')">News</button>
-                <button class="menu-btn dark" onclick="alert('Account settings coming soon!')">My Account</button>
-                <button class="menu-btn dark" onclick="alert('Settings coming soon!')">Settings</button>
+                <button class="menu-btn dark" onclick="hideAllSubMenus(); alert('News coming soon!')">News</button>
+                <button class="menu-btn dark" onclick="hideAllSubMenus(); alert('Account settings coming soon!')">My Account</button>
+                <button class="menu-btn dark" onclick="hideAllSubMenus(); alert('Settings coming soon!')">Settings</button>
                 
                 <div class="bottom-buttons">
-                    <button class="menu-btn">Credits</button>
-                    <button class="menu-btn" id="logout-btn">Log Out</button>
+                    <button class="menu-btn" onclick="hideAllSubMenus(); alert('Credits coming soon!')">Credits</button>
+                    <button class="menu-btn" id="quit-btn">Quit</button>
                 </div>
             </div>
         </div>
 
         <div class="right-screen">
             <div class="stars-bg"></div>
+            
+            <div id="embedded-play-menu" class="play-menu-container hidden">
+                <div class="play-header">PLAY</div>
+                
+                <div class="play-cards-row">
+                    <div class="mode-card" onclick="alert('Starting Local Matchmaking...')">
+                        <div class="card-art">🏠</div>
+                        <div class="card-label">Local</div>
+                    </div>
+                    <div class="mode-card" onclick="alert('Connecting to Online Lobby...')">
+                        <div class="card-art">🚀</div>
+                        <div class="card-label">Online</div>
+                    </div>
+                </div>
+                
+                <div class="play-sub-row">
+                    <button class="sub-mode-btn" onclick="alert('Tutorial Loading...')">How To Play</button>
+                    <button class="sub-mode-btn" onclick="alert('Freeplay Practice Loading...')">Practice</button>
+                </div>
+            </div>
         </div>
 
     </div>
@@ -337,7 +450,7 @@
 
     <script type="module">
         import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getAuth, createUserWithEmailAndPassword, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { getAuth, createUserWithEmailAndPassword, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
         import { getDatabase, ref, set, get, child } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
 
         // Your provided Firebase configuration
@@ -361,11 +474,20 @@
         const displayUsername = document.getElementById('display-username');
         const statusIndicator = document.getElementById('status-indicator');
         const submitButton = document.getElementById('submit-button');
+        const playMenu = document.getElementById('embedded-play-menu');
 
-        // 1. MONITOR AUTH STATE (Checks if user is already signed in when page loads)
+        // Manage screen panels
+        window.hideAllSubMenus = function() {
+            playMenu.classList.add('hidden');
+        };
+
+        document.getElementById('main-play-btn').addEventListener('click', () => {
+            playMenu.classList.toggle('hidden');
+        });
+
+        // 1. MONITOR AUTH STATE
         onAuthStateChanged(auth, (user) => {
             if (user) {
-                // User is signed in! Let's pull their Username from the Realtime Database
                 const dbRef = ref(database);
                 get(child(dbRef, `users/${user.uid}`)).then((snapshot) => {
                     if (snapshot.exists()) {
@@ -374,18 +496,15 @@
                     } else {
                         displayUsername.innerText = "EXPLORER";
                     }
-                    
-                    // Update connection light status to green
                     statusIndicator.classList.add('connected');
-                    // Hide the form with smooth transition
                     overlay.classList.add('hidden');
                 }).catch((error) => {
-                    console.error("Error fetching user database profile:", error);
+                    console.error("Error fetching user data:", error);
                 });
             } else {
-                // User is not signed in. Show the login/registration panel.
                 displayUsername.innerText = "XXXXXXXXXX";
                 statusIndicator.classList.remove('connected');
+                hideAllSubMenus();
                 overlay.classList.remove('hidden');
                 overlay.style.display = 'flex';
             }
@@ -404,15 +523,11 @@
             const genderInput = document.getElementById('gender').value;
             const dobInput = document.getElementById('dob').value;
 
-            // Firebase Auth requires an email format. We will dynamically generate a clean internal email identifier using their username.
             const syntheticEmail = `${usernameInput.replace(/\s+/g, '').toLowerCase()}@cosmosecret.local`;
 
-            // Create account inside Firebase Authentication
             createUserWithEmailAndPassword(auth, syntheticEmail, passwordInput)
                 .then((userCredential) => {
                     const user = userCredential.user;
-
-                    // Write supplementary information details directly into Realtime Database linked to their unique User ID (UID)
                     return set(ref(database, 'users/' + user.uid), {
                         fullName: fullName,
                         username: usernameInput,
@@ -422,7 +537,6 @@
                     });
                 })
                 .then(() => {
-                    // Registration complete. The auth listener above triggers the view transition automatically.
                     submitButton.disabled = false;
                     submitButton.innerText = "Enter Game";
                 })
@@ -433,13 +547,11 @@
                 });
         });
 
-        // 3. LOG OUT HANDLER (For testing purposes so you can force the screen to reappear)
-        document.getElementById('logout-btn').addEventListener('click', () => {
-            signOut(auth).then(() => {
-                alert("Logged out successfully!");
-            }).catch((error) => {
-                console.error("Sign out error:", error);
-            });
+        // 3. QUIT BUTTON HANDLER (Attempts to close the current tab/window)
+        document.getElementById('quit-btn').addEventListener('click', () => {
+            window.close();
+            // Fallback warning alert if browser block policies stop the action
+            alert("Exiting game window... If the page stays open, your browser security configuration blocks tabs from closing themselves unless they were launched by another script link!");
         });
     </script>
 </body>
